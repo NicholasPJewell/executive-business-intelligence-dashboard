@@ -1,0 +1,62 @@
+
+-- ============================================================
+-- TIME INTELLIGENCE MEASURES
+-- Requires an active relationship between Date and
+-- MonthlyPerformance.
+-- ============================================================
+
+Sales Previous Month =
+CALCULATE(
+    [Total Sales],
+    DATEADD('Date'[Date], -1, MONTH)
+)
+
+Sales MoM Change =
+[Total Sales] - [Sales Previous Month]
+
+Sales MoM Growth % =
+DIVIDE(
+    [Sales MoM Change],
+    [Sales Previous Month],
+    0
+)
+
+
+Sales Previous Year =
+CALCULATE(
+    [Total Sales],
+    DATEADD('Date'[Date], -1, YEAR)
+)
+
+Sales YoY Change =
+[Total Sales] - [Sales Previous Year]
+
+Sales YoY Growth % =
+DIVIDE(
+    [Sales YoY Change],
+    [Sales Previous Year],
+    0
+)
+
+
+Contribution Previous Month =
+CALCULATE(
+    [Operating Contribution],
+    DATEADD('Date'[Date], -1, MONTH)
+)
+
+Contribution MoM Change =
+[Operating Contribution] - [Contribution Previous Month]
+
+
+Sales Year to Date =
+TOTALYTD(
+    [Total Sales],
+    'Date'[Date]
+)
+
+Contribution Year to Date =
+TOTALYTD(
+    [Operating Contribution],
+    'Date'[Date]
+)
