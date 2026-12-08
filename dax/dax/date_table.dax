@@ -1,0 +1,20 @@
+
+-- ============================================================
+-- DATE DIMENSION
+-- Create as a calculated table in Power BI.
+-- ============================================================
+
+Date =
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(2025, 1, 1),
+        DATE(2026, 12, 31)
+    ),
+    "Year", YEAR([Date]),
+    "Month Number", MONTH([Date]),
+    "Month Name", FORMAT([Date], "MMMM"),
+    "Month Short", FORMAT([Date], "MMM"),
+    "Quarter", "Q" & FORMAT([Date], "Q"),
+    "Year Month", FORMAT([Date], "YYYY-MM"),
+    "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date])
+)
