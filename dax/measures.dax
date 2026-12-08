@@ -1,0 +1,138 @@
+
+-- ============================================================
+-- EXECUTIVE BUSINESS INTELLIGENCE DASHBOARD
+-- Core DAX Measures
+-- Source table: MonthlyPerformance
+-- ============================================================
+
+-- REVENUE
+
+Total Sales =
+SUM(MonthlyPerformance[NetSales])
+
+Total Budget =
+SUM(MonthlyPerformance[BudgetSales])
+
+Sales Variance =
+[Total Sales] - [Total Budget]
+
+Sales Variance % =
+DIVIDE(
+    [Sales Variance],
+    [Total Budget],
+    0
+)
+
+Budget Attainment % =
+DIVIDE(
+    [Total Sales],
+    [Total Budget],
+    0
+)
+
+
+-- TRANSACTIONS AND CUSTOMER SPENDING
+
+Total Transactions =
+SUM(MonthlyPerformance[Transactions])
+
+Average Ticket =
+DIVIDE(
+    [Total Sales],
+    [Total Transactions],
+    0
+)
+
+
+-- OPERATING COSTS
+
+Total Labor Cost =
+SUM(MonthlyPerformance[LaborCost])
+
+Total COGS =
+SUM(MonthlyPerformance[COGS])
+
+Total Other Operating Expenses =
+SUM(MonthlyPerformance[OtherOperatingExpenses])
+
+Total Operating Costs =
+[Total Labor Cost]
+    + [Total COGS]
+    + [Total Other Operating Expenses]
+
+
+-- OPERATING CONTRIBUTION
+-- This is a management metric, not EBITDA or net income.
+
+Operating Contribution =
+[Total Sales] - [Total Operating Costs]
+
+Operating Contribution % =
+DIVIDE(
+    [Operating Contribution],
+    [Total Sales],
+    0
+)
+
+
+-- COST RATIOS
+
+Labor % =
+DIVIDE(
+    [Total Labor Cost],
+    [Total Sales],
+    0
+)
+
+COGS % =
+DIVIDE(
+    [Total COGS],
+    [Total Sales],
+    0
+)
+
+Other Operating Expenses % =
+DIVIDE(
+    [Total Other Operating Expenses],
+    [Total Sales],
+    0
+)
+
+Total Operating Cost % =
+DIVIDE(
+    [Total Operating Costs],
+    [Total Sales],
+    0
+)
+
+
+-- LABOR PRODUCTIVITY
+
+Total Labor Hours =
+SUM(MonthlyPerformance[LaborHours])
+
+Sales per Labor Hour =
+DIVIDE(
+    [Total Sales],
+    [Total Labor Hours],
+    0
+)
+
+Transactions per Labor Hour =
+DIVIDE(
+    [Total Transactions],
+    [Total Labor Hours],
+    0
+)
+
+
+-- LOCATION PERFORMANCE
+
+Store Sales Rank =
+RANKX(
+    ALLSELECTED(MonthlyPerformance[Store]),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
